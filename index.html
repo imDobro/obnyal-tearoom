@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ee">
 <title>Обнял — свет в чайной</title>
-<meta name="description" content="Пройдитесь по чайной «Обнял». Сравните 11 вариантов интерьера в одинаковых ракурсах и панорамах 360°.">
+<meta name="description" content="Пройдитесь по чайной «Обнял». Сравните 17 вариантов интерьера в одинаковых ракурсах и панорамах 360°.">
 <meta property="og:title" content="Чайная «Обнял»">
-<meta property="og:description" content="Шесть схем света с графитовым ковром и пять исходных вариантов. Ракурсы, панорамы и прогулка в 3D.">
-<meta property="og:image" content="https://imdobro.github.io/obnyal-tearoom/112.jpg">
+<meta property="og:description" content="Шесть схем света с графитовым и тёмно-зелёным коврами и пять исходных вариантов. Ракурсы, панорамы и прогулка в 3D.">
+<meta property="og:image" content="https://imdobro.github.io/obnyal-tearoom/175.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect rx='30' fill='%23903d2b' width='60' height='60'/%3E%3Cellipse cx='30' cy='30' rx='14' ry='21' transform='rotate(30 30 30)' fill='none' stroke='%23fff5dd' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -211,13 +211,76 @@ aside h1{font-size:clamp(33px,2.75vw,46px);margin-bottom:13px}
 #options button[data-look="11"]{grid-column:auto}
 .boardActions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin:16px 0;padding:12px 0}
 .boardActions .footCue{margin:0}
-#saveGrid{font-size:15px;color:var(--accent);font-weight:500;white-space:nowrap;min-height:36px}
-#saveGrid:disabled{opacity:.55}
-#saveGrid:hover{text-decoration:underline}
+.downloads{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;flex-shrink:0;max-width:100%}
+@media(max-width:420px){.downloads{width:100%;gap:0 8px;justify-content:space-between}.downloads .saveJpg{font-size:14px;gap:4px}.downloads svg{width:16px}}
+.downloads button{font-size:15px;color:var(--accent);font-weight:500;white-space:nowrap;min-height:36px}
+.downloads button:disabled{opacity:.55}
+.downloads button:hover{text-decoration:underline}
 #overview{max-width:min(100%,max(945px,calc(183vh - 385px)))}
 #match{gap:8px}
-@media(max-width:959px){#overview{max-width:100%} .boardActions{align-items:flex-start;flex-direction:column-reverse;gap:6px;margin:12px 0;padding:7px 0}.boardActions .footCue{font-size:14px}#saveGrid{justify-content:flex-start}}
+@media(max-width:959px){#overview{max-width:100%} .boardActions{align-items:flex-start;flex-direction:column-reverse;gap:6px;margin:12px 0;padding:7px 0}.boardActions .footCue{font-size:14px}.downloads button{justify-content:flex-start}}
 @media(max-width:396px){.sets button{padding:0 4px;gap:5px}.sets small{font-size:11px}.thumbs{gap:7px}.sets button{font-size:13px}.thumbs button{aspect-ratio:1.02}}
+
+/* A shared set of lighting presets for the two wool colourways. */
+#sets,#overviewSets{gap:2px}
+.sets button{flex:1 1 auto;gap:6px;line-height:1.24;padding:6px 7px;min-width:0}
+.sets i{flex:0 0 13px}
+.sets [data-set=green] i{background:linear-gradient(115deg,#296c52,#104531)}
+.sets [data-set=green][aria-pressed=true]{color:#13533d}
+#sets small,#overviewSets small{display:none}
+.sets [data-set=red] i{background:linear-gradient(115deg,#c89a70 0 36%,#9a263a 37%)}
+#options [data-look="17"]{grid-column:auto}
+body[data-collection=green] #options button[aria-pressed=true]{border-color:#356c52;background:#e7eee6;box-shadow:inset 0 0 0 .5px #356c52}
+body[data-collection=green] #options button[aria-pressed=true] b,body[data-collection=green] #options button[aria-pressed=true] em,body[data-collection=green] .tile[aria-pressed=true] b,body[data-collection=green] .tile[aria-pressed=true] em{color:#194f3a}
+body[data-collection=green] #options button[aria-pressed=true]:after{border-color:#326244;background:#326244;box-shadow:inset 0 0 0 3px #f4f7ef}
+body[data-collection=green] #angles button[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px #356c52}
+body[data-collection=green] .choosing .tile[aria-pressed=true] .shot{box-shadow:0 0 0 2px var(--paper),0 0 0 5px #356c52}
+body[data-collection=green] .choosing .tile[aria-pressed=true] .shot:after{background:#326244}
+body[data-collection=green] .downloads button{color:#18583f}
+#overviewSets{width:auto;flex:0 1 auto}
+#overviewSets button{padding-inline:12px}
+#match select{max-width:100%;min-width:0}
+#rightLabel.swatch,#caption.swatch{font-variant-numeric:tabular-nums}
+.swatch:before{content:'';display:inline-block;flex-shrink:0;width:12px;height:12px;background:var(--chip);border:1px solid #ffffff94;border-radius:50%;margin-right:7px}
+@media(max-width:1170px){
+ #overviewSets button{padding-inline:8px}.overControls{gap:8px}.overAction{gap:8px}
+}
+@media(max-width:1040px){
+ #overviewSets button{padding-inline:5px}.overControls{gap:7px}.overAction{gap:7px}
+ #gridAngle{min-width:134px;padding-inline:10px}
+ #choosePair{padding-inline:12px}
+}
+@media(min-width:960px) and (max-width:1250px){
+ #sets button{font-size:13.5px;gap:5px;padding-inline:6px}
+}
+@media(max-width:959px){
+ .overHead{flex-direction:column;align-items:stretch}
+ .overControls{display:flex;gap:10px}
+ #overviewSets{flex:1 1 auto}
+ .overAction{flex:1 1 auto}
+ .overAction>*{flex:1 1 auto}
+ #overview h1{font-size:29px}
+}
+@media(max-width:740px){
+ .overControls{display:grid;grid-template-columns:1fr}
+ #overviewSets,.overAction{width:100%}
+}
+@media(max-width:630px){
+ #sets button,#overviewSets button{font-size:14px;gap:5px;padding-inline:4px}
+ #sets i,#overviewSets i{width:11px;height:11px;flex-basis:11px}
+ #caption.swatch,#rightLabel.swatch{font-size:12px;padding:6px 8px;max-width:calc(50% - 11px)}
+ .swatch:before{width:9px;height:9px;margin-right:5px}
+ body[data-collection=green] #angles button[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #356c52}
+}
+@media(max-width:387px){
+ #sets button,#overviewSets button{font-size:13px;gap:3px;padding-inline:3px}
+ .redFull{display:none}
+}
+@media(max-width:344px){
+ #sets button,#overviewSets button{font-size:13px;gap:4px;padding-inline:2px}
+ #sets [data-set=red] i,#overviewSets [data-set=red] i{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -239,7 +302,7 @@ aside h1{font-size:clamp(33px,2.75vw,46px);margin-bottom:13px}
 <div class="overHead">
 <h1>Свет в чайной</h1>
 <div class="overControls">
-<div class="sets" id="overviewSets" aria-label="Набор вариантов"><button data-set="gray"><i></i>Графит <small>6–11</small></button><button data-set="red"><i></i>Варианты <small>1–5</small></button></div>
+<div class="sets" id="overviewSets" aria-label="Набор вариантов"><button data-set="red" aria-label="Первая серия, варианты 1–5"><i></i><span><span class="redFull">Варианты </span>1–5</span></button><button data-set="gray" aria-label="Графит, варианты 6–11"><i></i>Графит</button><button data-set="green" aria-label="Тёмно-зелёный, варианты 12–17"><i></i>Тёмно-зелёный</button></div>
 <div class="overAction">
 <select id="gridAngle" aria-label="Ракурс для всех вариантов"></select>
 <button id="choosePair"><svg viewBox="0 0 24 24"><path d="M12 2v20m-3-17H5q-2 0-2 2v10q0 2 2 2h4m6 0h4q2 0 2-2V7q0-2-2-2h-4"/></svg><span>Сравнить два</span></button>
@@ -249,7 +312,7 @@ aside h1{font-size:clamp(33px,2.75vw,46px);margin-bottom:13px}
 <p id="pairHint" role="status" hidden></p>
 <div class="tiles" id="tiles"></div>
 <div class="boardActions"><p class="footCue">Выберите ракурс для всей подборки. Нажмите на кадр, чтобы открыть его крупнее.</p>
-<button id="saveGrid"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3c0 1 1 2 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Скачать обзор в JPG</button></div>
+<div class="downloads"><button class="saveJpg" title="Скачать все варианты света в выбранном ракурсе" id="saveGrid"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3c0 1 1 2 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Обзор в JPG</button><button class="saveJpg" id="saveColors" title="Скачать сравнение ковров в двух ракурсах при одинаковом свете"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3c0 1 1 2 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Три цвета в JPG</button></div></div>
 </section>
 <main id="single">
 <section class="media" aria-label="Визуализация чайной">
@@ -280,7 +343,7 @@ aside h1{font-size:clamp(33px,2.75vw,46px);margin-bottom:13px}
 </section>
 <aside>
 <h1 id="heading">Освещение чайной</h1>
-<div id="sets" class="sets" aria-label="Набор вариантов"><button data-set="gray"><i></i>Графит <small>6–11</small></button><button data-set="red"><i></i>Варианты <small>1–5</small></button></div>
+<div id="sets" class="sets" aria-label="Набор вариантов"><button data-set="red" aria-label="Первая серия, варианты 1–5"><i></i><span><span class="redFull">Варианты </span>1–5</span></button><button data-set="gray" aria-label="Графит, варианты 6–11"><i></i>Графит</button><button data-set="green" aria-label="Тёмно-зелёный, варианты 12–17"><i></i>Тёмно-зелёный</button></div>
 <div class="options" id="options" aria-label="Выберите интерьер"></div>
 <p id="note" aria-live="polite"></p>
 </aside>
@@ -293,18 +356,18 @@ const offline=null;
 const home='https://imdobro.github.io/obnyal-tearoom/';
 const src=k=>offline?offline[k]:k;
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)],clamp=(x,a,b)=>Math.min(b,Math.max(x,a));
-const titles=['','Как сейчас','Красный ковёр','Тёплый торшер','Споты и неон','Торшер и неон',"Графит и неон","Плетёный подвес","Свет от потолка","Бумажные фонари","Вечер у окна","Чайный ритуал"];
-const subtitles=['','Ламинат и верхний свет','Ковёр и верхний свет','Торшер и ночник у окна','Свет на панно и росписи','Один спот на панно',"Торшер, ночник и панно","Бамбуковый купол над чаем","Две скрытые линии света","Янтарный свет у пола и окна","Сумерки и два тёплых бра","Свет на столе и мягкий неон"];
-const notes=['','Светлый ламинат, белые стены и бумажный подвес над чайным столом. У окна горит небольшая зелёная лампа.','Под столом и диваном лежит ковёр со средним ворсом. Оттенок подобран по красной шляпе на подоконнике. Верхний свет остался прежним.','Верхний свет выключен. Торшер у дивана и маленький светильник на подоконнике дают мягкие тёплые отражения на белых стенах. На полу красный ковёр.','Четыре спота выделяют панно, стол, роспись и гитару. Над камнями светится «Обнял». Верхний свет выключен, красный ковёр остаётся.','Торшер у дивана и ночник у окна дают мягкий свет. Один спот освещает панно над камнями, под ним светится «Обнял». На полу красный ковёр. Верхний свет выключен.',"Свет и мебель те же, что в варианте 5. Графитовый ковёр смягчает цветной отблеск на стенах. У торшера серый ворс кажется теплее.","Свет попадает на чайный поднос через матовое стекло под бамбуковым куполом. Тонкая полоса за камнями подсвечивает стену снизу.","Свет от двух карнизов отражается от потолка и белых стен. Мягкие тени на диване и ровный фон для росписи.","Четыре фонаря в деревянных рамах освещают комнату снизу. Отдельный узкий луч падает на чашки, а верх стен остаётся в полутени.","В этом варианте рольставня поднята. Прохладный свет проходит через матовое стекло, а бронзовые бра по сторонам панно светят вверх и вниз.","Подвес с защитной решёткой освещает поднос по всей длине. Торшер смягчает тени у дивана. Спот выделяет панно, а неон приглушён."];
+const titles=['','Как сейчас','Красный ковёр','Тёплый торшер','Споты и неон','Торшер и неон',"Графит и неон","Плетёный подвес","Свет от потолка","Бумажные фонари","Вечер у окна","Чайный ритуал","Хвоя и неон","Плетёный подвес","Свет от потолка","Бумажные фонари","Вечер у окна","Чайный ритуал"];
+const subtitles=['','Ламинат и верхний свет','Ковёр и верхний свет','Торшер и ночник у окна','Свет на панно и росписи','Один спот на панно',"Торшер, ночник и панно","Бамбуковый купол над чаем","Две скрытые линии света","Янтарный свет у пола и окна","Сумерки и два тёплых бра","Свет на столе и мягкий неон","Торшер и ночник у окна","Бамбуковый купол над чаем","Две скрытые линии света","Низкий янтарный свет","Сумерки и два тёплых бра","Линейный подвес и торшер"];
+const notes=['','Светлый ламинат, белые стены и бумажный подвес над чайным столом. У окна горит небольшая зелёная лампа.','Под столом и диваном лежит ковёр со средним ворсом. Оттенок подобран по красной шляпе на подоконнике. Верхний свет остался прежним.','Верхний свет выключен. Торшер у дивана и маленький светильник на подоконнике дают мягкие тёплые отражения на белых стенах. На полу красный ковёр.','Четыре спота выделяют панно, стол, роспись и гитару. Над камнями светится «Обнял». Верхний свет выключен, красный ковёр остаётся.','Торшер у дивана и ночник у окна дают мягкий свет. Один спот освещает панно над камнями, под ним светится «Обнял». На полу красный ковёр. Верхний свет выключен.',"Свет и мебель те же, что в варианте 5. Графитовый ковёр смягчает цветной отблеск на стенах. У торшера серый ворс кажется теплее.","Свет попадает на чайный поднос через матовое стекло под бамбуковым куполом. Тонкая полоса за камнями подсвечивает стену снизу.","Свет от двух карнизов отражается от потолка и белых стен. Мягкие тени на диване и ровный фон для росписи.","Четыре фонаря в деревянных рамах освещают комнату снизу. Отдельный узкий луч падает на чашки, а верх стен остаётся в полутени.","В этом варианте рольставня поднята. Прохладный свет проходит через матовое стекло, а бронзовые бра по сторонам панно светят вверх и вниз.","Подвес с защитной решёткой освещает поднос по всей длине. Торшер смягчает тени у дивана. Спот выделяет панно, а неон приглушён.","На ковре тёплое пятно от торшера. На подоконнике горит ночник, один спот освещает панно. Сравните с вариантами 5 и 6 при том же свете.","Матовое стекло смягчает свет над подносом. Подвес освещает середину комнаты, а полоса вдоль полки выделяет камни.","Свет отражается от потолка и белых стен. На открытой части ковра хорошо виден тёмно-зелёный ворс.","Фонари подсвечивают ковёр по краям. В тени под столом зелёный становится почти чёрным. Узкий луч выделяет чашки.","Прохладный свет из окна ложится на зелёный ковёр. Два бра по сторонам панно и направленный свет на столе добавляют тёплые акценты.","Подвес освещает поднос, торшер смягчает тени у дивана. Панно подсвечено, неон приглушён. Нажмите «Сравнить», чтобы увидеть тот же свет на графитовом ковре."];
 const names=['','У окна','От входа','Роспись','К двери','Чайный стол','Общий вид','','С дивана'], order=[6,2,8,3,5,1,4];
 const canvas=$('gl'),frame=$('frame'),stage=$('stage'),split=$('split'),ref=$('ref');
 let mode='photo',look=1,angle=6,compare=false,base=1,wide=false,busy=0,timer,ready=false;
 const preset={pano:[-.24,-.19,78],walk:[-.275,-.185,76,1.59,.59,1.43]};
 let pos={pano:[...preset.pano],walk:[...preset.walk]};
 const photo=(a,b)=>src(a+''+b+'.jpg');
-async function board(){
- const ids=setMembers(),cam=angle,gray=look>=6;
- const tiles=ids.map(i=>{let img=new Image();img.src=photo(i,cam);return img});
+async function board(colors){
+ const ids=colors?[5,5,6,6,12,12]:setMembers(),cam=angle,gray=colors||look>=6,pine=look>=12;
+ const tiles=ids.map((i,j)=>{let img=new Image();img.src=photo(i,colors?(j%2?3:5):cam);return img});
  const root=document.createElement('canvas');
  root.width=2160;root.height=2920;
  const g=root.getContext('2d',{alpha:false});
@@ -316,15 +379,26 @@ async function board(){
  const logo=new Path2D(document.querySelector('.mark path').getAttribute('d'));
  g.save();g.lineJoin=g.lineCap='round';g.lineWidth=10;g.translate(72,149);g.scale(.67,-.67);g.strokeStyle='#973e2d';g.stroke(logo);g.restore();
  text('Ч А Й Н А Я','500 30px Segoe UI, Arial',445,121,'#75685b');
- text(gray?'Графитовый ковёр':'Первая серия','41px Georgia,serif',2088,120,'#6a5d50','right');
+ text(colors?'Сравнение при одном освещении':pine?'Тёмно-зелёный ковёр':gray?'Графитовый ковёр':'Первая серия','41px Georgia,serif',2088,120,'#6a5d50','right');
  rule(184);
- text(gray?'Шесть вариантов света':'Пять вариантов интерьера','74px Georgia,serif',70,282);
- text(names[cam],'39px Segoe UI,Arial',2088,276,'#7a6755','right');
+ text(colors?'Три цвета ковра':gray?'Шесть вариантов света':'Пять вариантов интерьера','74px Georgia,serif',70,282);
+ text(colors?'Торшер, подсветка панно и неон':names[cam],'39px Segoe UI,Arial',2088,276,'#7a6755','right');
  await Promise.all(tiles.map(t=>t.decode()));
  ids.forEach((i,j)=>{
    const x=72+1028*(j%2),y=339+823*Math.floor(j/2);
    g.save();g.beginPath();g.roundRect(x,y,988,741,19);g.clip();g.drawImage(tiles[j],x,y,988,741);g.restore();
-   text(fmt(i),'500 30px Segoe UI,Arial',x,y+791,'#97402d');
+   if(colors){
+   if(!(j%2)){
+    const color=carpetChip(i);
+    g.fillStyle=color;g.beginPath();g.arc(x+19,y+780,16,0,2*Math.PI);g.fill();
+    text(fmt(i)+'     '+carpetTone(i),'600 36px Segoe UI,Arial',x+56,y+793);
+    text('Чайный стол','32px Segoe UI,Arial',x+988,y+792,'#75685b','right');
+   }else{
+    text('Вид на роспись','32px Segoe UI,Arial',x+988,y+792,'#75685b','right');
+   }
+     return;
+   }
+   text(fmt(i),'500 30px Segoe UI,Arial',x,y+791,pine?'#195941':'#97402d');
    text(titles[i],'600 36px Segoe UI,Arial',x+63,y+793);
  });
  if(!gray){
@@ -339,11 +413,11 @@ async function board(){
  if(!blob)throw Error('JPEG');
  return blob
 }
-$('saveGrid').onclick=async()=>{
- const b=$('saveGrid'),a=document.createElement('a');b.disabled=true;
- let name='Obnyal-'+(look>=6?'Graphite':'Original')+'-'+angle+'.jpg';
+for(const b of document.querySelectorAll('.downloads button'))b.onclick=async()=>{
+ const colors=b.id==='saveColors',a=document.createElement('a');b.disabled=true;
+ let name=colors?'Obnyal_Rug_Colors.jpg':'Obnyal-'+(look>=12?'Pine':look>=6?'Graphite':'Original')+'-'+angle+'.jpg';
  try{
-   a.href=URL.createObjectURL(await board());a.download=name;
+   a.href=URL.createObjectURL(await board(colors));a.download=name;
    document.body.append(a);a.click();a.remove();
    setTimeout(()=>URL.revokeObjectURL(a.href),45000)
  }catch{msg('Не удалось сохранить подборку. Попробуйте ещё раз.')}
@@ -353,21 +427,51 @@ $('saveGrid').onclick=async()=>{
 function msg(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3100)}
 const fmt=i=>String(i).padStart(2,'0'), choice=i=>fmt(i)+' · '+titles[i];
 let choosing=false,firstPick=0;
-const lastInSet={red:5,gray:11};
-const activeSet=()=>look>=6?'gray':'red';
-const setMembers=()=>look>=6?[6,7,8,9,10,11]:[1,2,3,4,5];
+const lastInSet={red:5,gray:11,green:17};
+const collectionOf=v=>v>11?'green':v>5?'gray':'red';
+const activeSet=()=>collectionOf(look);
+const setMembers=()=>look>11?[12,13,14,15,16,17]:look>5?[6,7,8,9,10,11]:[1,2,3,4,5];
+const sameLight=v=>v>11?v-6:v;
+const isColorPair=(a,b)=>a!==b&&(sameLight(a)===sameLight(b)||([5,6,12].includes(a)&&[5,6,12].includes(b)));
+const carpetTone=(n)=>n>11?'Тёмно-зелёный':n>5?'Графит':n>1?'Красный':'Ламинат';
+const carpetChip=(n)=>n>11?'#155941':n>5?'#484b51':n>1?'#b31f3a':'#b48055';
+function markTone(el,n,tone){
+ el.classList.toggle('swatch',tone);
+ if(tone){el.style.setProperty('--chip',carpetChip(n));el.textContent=carpetTone(n)}
+}
+function listScenes(el,except=0){
+ el.replaceChildren();
+ for(const [label,from,to] of [['Тёмно-зелёный ковёр',12,17],['Графитовый ковёр',6,11],['Первая серия',1,5]]){
+  const group=document.createElement('optgroup');group.label=label;
+  for(let i=from;i<=to;i++)if(i!==except)group.append(new Option(choice(i),i));
+  el.append(group)
+ }
+}
+function chooseScene(i){
+ if(i===look)return;
+ const prev=look;
+ if(compare){
+   if(base===i)base=prev;
+   else if(isColorPair(prev,base)&&prev>=6&&i>=6&&collectionOf(prev)===collectionOf(i)&&base>=6)base=i>11?i-6:i+6;
+ }
+ look=i;update()
+}
 for(const a of order)$('gridAngle').add(new Option(names[a],a));
 $('gridAngle').onchange=()=>{angle=+$('gridAngle').value;update()};
 for(const b of all('[data-set]'))b.onclick=()=>{
  const to=b.dataset.set;if(to===activeSet())return;
- let was=look;look=lastInSet[to];if(base===look)base=was;
- choosing=false;firstPick=0;update();
+ let next=lastInSet[to];
+ if(to==='green'&&look>=6)next=sameLight(look)+6;
+ if(to==='gray'&&look>=12)next=sameLight(look);
+ if(to==='red'&&(look===6||look===12))next=5;
+ if(look===5)next=to==='green'?12:6;
+ chooseScene(next);
 };
 function pairState(){
  $('choosePair').lastChild.textContent=choosing?'Отменить':'Сравнить два';
  pressed($('choosePair'),choosing);
  $('pairHint').hidden=!choosing;
- $('pairHint').textContent=firstPick?'Слева «'+titles[firstPick]+'». Теперь выберите вариант справа.':'Выберите вариант для левой стороны сравнения.';
+ $('pairHint').textContent=firstPick?'Слева '+choice(firstPick)+'. Выберите второй кадр здесь или в соседней вкладке.':'Выберите первый кадр. Второй можно взять из любой вкладки.';
  $('tiles').classList.toggle('choosing',choosing);
  for(const el of all('[data-tile]'))pressed(el,+el.dataset.tile===(choosing?firstPick:look));
 }
@@ -390,11 +494,12 @@ function overview(){
  }
  pairState();
 }
+listScenes($('switch'));
 for(let i=1;i<titles.length;i++){
- $('switch').add(new Option(choice(i),i));const button=document.createElement('button');button.dataset.look=i;
+ const button=document.createElement('button');button.dataset.look=i;
  button.innerHTML='<img alt=""><span><b><em>'+fmt(i)+'</em>'+titles[i]+'</b><small>'+subtitles[i]+'</small></span>';
- button.dataset.cover=[0,6,5,3,2,3,3,2,3,3,2,2][i];
- button.onclick=()=>{if(mode==='grid'){openCell(i);return}if(i===look)return;let was=look;look=i;if(compare&&base===look)base=was;update()};$('options').append(button);
+ button.dataset.cover=[0,6,5,3,2,3,3,2,3,3,2,2,3,2,3,3,2,5][i];
+ button.onclick=()=>{if(mode==='grid'){openCell(i);return}chooseScene(i)};$('options').append(button);
 }
 for(let a of order){
  let b=document.createElement('button');b.title=names[a];b.setAttribute('aria-label',names[a]);b.dataset.angle=a;
@@ -414,8 +519,8 @@ function hash(){
 function sync(){try{history.replaceState(null,'',hash())}catch{}}
 function restore(){
  let q=new URLSearchParams(location.hash.slice(1)),pick=(v,a,b,d)=>Number.isInteger(+v)&&+v>=a&&+v<=b?+v:d;
- look=pick(q.get('v'),1,titles.length-1,11);angle=+q.get('view')===8?8:pick(q.get('view'),1,6,look>=6?2:6);
- choosing=false;firstPick=0;mode=['walk','pano','grid'].includes(q.get('mode'))?q.get('mode'):'photo';
+ look=pick(q.get('v'),1,titles.length-1,offline?17:11);angle=+q.get('view')===8?8:pick(q.get('view'),1,6,look>11?5:look>=6?2:6);
+ choosing=false;firstPick=0;mode=['walk','pano','grid'].includes(q.get('mode'))?q.get('mode'):(offline&&!location.hash?'grid':'photo');
  if(mode==='pano'||mode==='walk'){
   let p=(q.get('p')||'').split(',').map(Number),bounds=[[-10000,10000],[-1.48,1.48],[35,108],[.19,2.12],[.36,3.19],[1.14,1.74]];
   pos[mode]=(p.length===preset[mode].length&&p.every(Number.isFinite))?p.map((n,i)=>clamp(n,...bounds[i])):[...preset[mode]];
@@ -434,7 +539,7 @@ function update(){
  clearMove();ready=false;$('loading').hidden=true;
  for(let b of all('[data-mode]'))pressed(b,b.dataset.mode===mode);
 
- lastInSet[activeSet()]=look;
+ lastInSet[activeSet()]=look;document.body.dataset.collection=activeSet();
  for(const b of all('[data-set]'))pressed(b,b.dataset.set===activeSet());
  $('single').hidden=mode==='grid';$('overview').hidden=mode!=='grid';
  if(mode==='grid'){overview();sync();return}
@@ -442,7 +547,7 @@ function update(){
  $('heading').textContent=look>=6?'Освещение чайной':'Варианты интерьера';
  for(let b of all('[data-look]')){
     const v=+b.dataset.look;
-    b.hidden=(look>=6)!==(v>=6);
+    b.hidden=collectionOf(v)!==activeSet();
     if(!b.hidden)assign(b.firstChild,photo(v,b.dataset.cover));
     pressed(b,v===look)
  }
@@ -455,11 +560,16 @@ function update(){
  $('caption').style.display=wide&&compare?'flex':'';
  $('caption').textContent=still?(compare?titles[base]:names[angle]):titles[look];
  $('rightLabel').textContent=titles[look];
+ const byTone=compare&&still&&isColorPair(look,base);
+ markTone($('caption'),base,byTone);
+ markTone($('rightLabel'),look,byTone);
+ if(!still)$('caption').textContent=choice(look);
+ if(still&&compare&&!byTone){$('caption').textContent=choice(base);$('rightLabel').textContent=choice(look)}
  if(still){
   frame.alt=titles[look]+' · '+names[angle];assign(frame,photo(look,angle));
   for(let b of all('[data-angle]')){assign(b.firstChild,photo(look,b.dataset.angle));pressed(b,+b.dataset.angle===angle)}
   if(compare){
-    ref.replaceChildren();for(let i=1;i<titles.length;i++)if(i!==look)ref.add(new Option(choice(i),i));ref.value=base;
+    listScenes(ref,look);ref.value=base;
     $('first').alt=titles[base];assign($('first'),photo(base,angle));scrub();
   }
  }else{
@@ -471,7 +581,7 @@ function update(){
 }
 for(let b of all('[data-mode]'))b.onclick=()=>{if(mode===b.dataset.mode&&ready)return;mode=b.dataset.mode;compare=false;update()};
 ref.onchange=()=>{base=+ref.value;update()};
-$('compare').onclick=()=>{compare=!compare;if(compare){base=look===1?2:look===5?3:look===6?5:look>6?6:1;$('scrub').value=500} update()};
+$('compare').onclick=()=>{compare=!compare;if(compare){base=look>=12?look-6:look===1?2:look===5?3:look===6?5:look>6?6:1;$('scrub').value=500} update()};
 $('reset').onclick=()=>{pos[mode]=[...preset[mode]];draw();sync()};
 function toggleWide(){
  wide=!wide;document.body.classList.toggle('wide',wide);$('caption').style.display=wide&&compare?'flex':'';
@@ -500,7 +610,7 @@ function program(vert,frag){
    gl.attachShader(prog,sh);gl.deleteShader(sh)
  }
  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
- const loc={};for(const k of ['view','eye','scene'])loc[k]=gl.getUniformLocation(prog,k);
+ const loc={};for(const k of ['view','eye','scene','pineRug'])loc[k]=gl.getUniformLocation(prog,k);
  return {prog,...loc}
 }
 function panorama(){
@@ -534,6 +644,7 @@ void main(){
 }`,
 `uniform vec3 eye;
 uniform int scene;
+uniform int pineRug;
 uniform sampler2D picture;
 in vec3 p,n,c;flat in int mat;out vec4 result;
 vec3 N,V;
@@ -560,6 +671,16 @@ void main(){
  if(mat==1){
    float r=tex(uv*vec2(14.,2.)),v=tex(uv*vec2(210.,13.)+r*6.);
    b*=.826+.18*r+.17*v+.056*sin(uv.x*170.+r*8.+v)*(1.-smoothstep(0.,.02,fwidth(uv.x)));
+ }
+ if(mat==5&&pineRug==1){
+   // Change only the pile and binding. Relative hue sampled in the paired Cycles views.
+   vec3 dye=vec3(.56,1.18,.73);
+   if(scene==6)dye=vec3(.60,1.17,.70);
+   if(scene==7)dye=vec3(.47,1.21,.71);
+   if(scene==8)dye=vec3(.55,1.18,.80);
+   if(scene==9)dye=vec3(.58,1.27,.67);
+   if(scene==10)dye=vec3(.25,1.16,.77);
+   b*=dye*.85;
  }
  if(mat==2||mat==5||mat==9){
    b*=.897+.065*grain+.080*tex(uv*32.);if(mat==9)b*=.90;
@@ -681,9 +802,9 @@ function draw(){
  gl.bindTexture(gl.TEXTURE_2D,texture);
  if(walk){
   gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(mesh.vao);
-  gl.uniform3f(program.eye,x,y,z);gl.uniform1i(program.scene,look);
+  gl.uniform3f(program.eye,x,y,z);gl.uniform1i(program.scene,sameLight(look));gl.uniform1i(program.pineRug,look>=12?1:0);
   const b=mesh.batches;let offset=0;
-  for(let i=0;i<b.length;i+=2){if(b[i]&(1<<(look-1)))gl.drawElements(gl.TRIANGLES,b[i+1],gl.UNSIGNED_INT,offset*4);offset+=b[i+1]}
+  for(let i=0;i<b.length;i+=2){if(b[i]&(1<<(sameLight(look)-1)))gl.drawElements(gl.TRIANGLES,b[i+1],gl.UNSIGNED_INT,offset*4);offset+=b[i+1]}
  }else{gl.bindVertexArray(null);gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.TRIANGLES,0,3)}
 }
 const touches=new Map(),keys=new Set();
@@ -736,6 +857,10 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&mode==='grid'&&choosing){choosing=false;firstPick=0;pairState();return}
  if(e.key==='Escape'&&wide){toggleWide();return}
  if(e.ctrlKey||e.altKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(e.code==='BracketLeft'||e.code==='BracketRight'){
+   const members=setMembers(),step=e.code==='BracketLeft'?-1:1;
+   chooseScene(members[(members.indexOf(look)+step+members.length)%members.length]);e.preventDefault();return
+ }
  if(/^[0-9]$/.test(e.key)||e.key==='-'){const i=e.key==='-'?11:(+e.key||10);all('[data-look]')[i-1].click();return}
  if(mode==='photo'||mode==='grid'){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){advance(e.key==='ArrowRight'?1:-1);e.preventDefault()}return}
  if(e.key.startsWith('Arrow')||mode==='walk'&&codes[e.code]){e.preventDefault();key(codes[e.code]||e.key,true)}
